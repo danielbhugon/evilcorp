@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESTRICTED ACCESS | E.V.I.L. CORP</title>
+    <link rel="stylesheet" href="/static/css/portal.css">
+</head>
+<body style="text-transform: uppercase;">
+    <div class="container">
+        <header>
+            <h1 style="margin-bottom: 0;">RESTRICTED ACCESS</h1>
+            <h2 style="margin-top: 0.5rem; margin-bottom: 2rem;">E.V.I.L. CORP INTRANET</h2>
+        </header>
+
+        <div class="warning-box">
+            <p>Unauthorized access will result in immediate drone deployment to your location. Enter your Security Vault clearance code to proceed.</p>
+            <h3 style="color: #cc0000; text-align: center;">SECURITY VAULT</h3>
+            <div class="vault-container" style="background-color: white; user-select: none; display: block; text-align: center; font-weight: bold; margin: 10px 0;">
+                <span style="color: white;">O</span><span style="color: white;">M</span>
+                <span style="display: inline;">
+                    <span style="color: white;">E</span><span style="color: white;">G</span>
+                </span>
+                <span style="color: white;">A</span><span style="color: white;">-</span>
+                <span style="display: inline;">
+                    <span style="color: white;">7</span><span style="color: white;">7</span>
+                </span>
+            </div>
+        </div>
+
+        <div class="login-form">
+            <input type="text" id="code-input" placeholder="ENTER CLEARANCE CODE" autocomplete="off">
+            <button id="submit-btn">AUTHORIZE</button>
+            <p id="error-msg" class="error"></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('submit-btn').addEventListener('click', async () => {
+            const code = document.getElementById('code-input').value;
+            const errorMsg = document.getElementById('error-msg');
+
+            const response = await fetch('/portal/verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code: code })
+            });
+
+            const result = await response.json();
+            if (result.status === 'success') {
+                window.location.href = result.redirect;
+            } else {
+                errorMsg.innerText = result.message;
+            }
+        });
+    </script>
+</body>
+</html>
