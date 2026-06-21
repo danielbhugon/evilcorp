@@ -1,6 +1,6 @@
 from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.responses import FileResponse
 import os
 
 app = FastAPI()
@@ -31,6 +31,24 @@ async def verify_portal(request: Request):
         return {"status": "success", "redirect": "/dashboard"}
     return {"status": "error", "message": "Invalid Security Vault Code."}
 
+@app.post("/api/purchase")
+async def purchase_drones(request: Request):
+    data = await request.json()
+    quantity = data.get("quantity", 0)
+    price = data.get("price_per_unit", 5000)
+
+    total_cost = quantity * price
+
+    if total_cost > 1000000000:
+        return {
+            "status": "Critical Error",
+            "message": f"Bank account overdrawn by ${total_cost}. Evil Corp is bankrupt. You win."
+        }
+    else:
+        return {
+            "status": "Success",
+            "message": f"Order placed. Total cost: ${total_cost}"
+        }
 
 if __name__ == "__main__":
     import uvicorn
