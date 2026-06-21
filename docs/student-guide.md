@@ -44,10 +44,11 @@ JavaScript is the brain and muscle of a website. It makes things happen—button
 
 1. Enter the access code from Mission 2 to enter the Main Dashboard.
 2. Notice the "Disable Drones" button is greyed out.
-3. Open Developer Tools and go to the **Console** tab. This is where you can write and execute JavaScript directly in the browser.
-4. Evil Corp's code relies on a variable called `securityClearance`. Type `securityClearance` into the console and press Enter. It will say `"Level 1"`.
-5. Change it by typing: `securityClearance = "Maximum";` and press Enter.
-6. Now, type the function `unlockControls()` and press Enter. Click the button!
+3. Look at the `<script>` element of the html, here you can see the javascript files which control the interface.
+4. Open Developer Tools and go to the **Console** tab. This is where you can write and execute JavaScript directly in the browser.
+5. Evil Corp's code relies on a variable called `securityClearance`. Type `securityClearance` into the console and press Enter. It will say `"Level 1"`.
+6. Examine the javascript and try to figure out what value `securityClearance` needs to have to access the controls. Once you know that, type `securityClearance = "<whatever value you found>";` in the console and press Enter.
+7. Now, type the function `unlockControls()` and press Enter to reset the controls and see if you were correct. Click the button!
 
 ### Mission 4: The Brain (Frontend vs. Backend)
 
