@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Control Dashboard | E.V.I.L. Corp</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header>
+            <h1>GLOBAL COMMAND CENTER</h1>
+            <div class="user-info">Clearance: <span id="clearance-display">Level 1</span></div>
+        </header>
+
+        <div class="main-grid">
+            <section class="status-panel">
+                <h2>SYSTEM STATUS</h2>
+                <div class="status-item">
+                    <span class="label">Global Smog Levels:</span>
+                    <span class="value">Optimal (87%)</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Active Drones (Sector 4):</span>
+                    <span class="value">10,000</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Sunlight Penetration:</span>
+                    <span class="value warning">Unacceptably High (Sector 7)</span>
+                </div>
+            </section>
+
+            <section class="action-panel">
+                <h2>COMMAND INTERFACE</h2>
+                <div class="button-group">
+                    <button id="disable-btn" disabled>DISABLE DRONES</button>
+                    <button onclick="alert('Running deep system diagnostics... Everything is perfectly evil.')">RUN DIAGNOSTICS</button>
+                    <button onclick="alert('Refreshing map data... Sector 7 still too bright!')">REFRESH MAP</button>
+                </div>
+                <p class="hint">Note: Maximum clearance required to disable drone fleet.</p>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        var securityClearance = "Level 1";
+
+        function updateClearanceDisplay() {
+            document.getElementById('clearance-display').innerText = securityClearance;
+        }
+
+        function unlockControls() {
+            if (securityClearance === "Maximum") {
+                const btn = document.getElementById('disable-btn');
+                btn.disabled = false;
+                btn.classList.add('active-glow');
+                console.log("Controls unlocked. Drone fleet vulnerable.");
+            } else {
+                console.error("Access Denied: Insufficient Clearance.");
+            }
+        }
+
+        document.getElementById('disable-btn').addEventListener('click', () => {
+            alert("Drone systems offline. Awaiting backend confirmation...");
+        });
+
+        // Initial display update
+        updateClearanceDisplay();
+    </script>
+</body>
+</html>

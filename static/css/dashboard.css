@@ -1,0 +1,124 @@
+body {
+    background-color: #121212;
+    color: #00ff00;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.dashboard-container {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #00ff00;
+    padding-bottom: 1rem;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+}
+
+.user-info {
+    font-weight: bold;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.status-panel, .action-panel {
+    background: #1a1a1a;
+    border: 1px solid #00ff00;
+    padding: 1.5rem;
+    box-shadow: inset 0 0 10px #000;
+}
+
+h2 {
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: #00ff00;
+    text-align: center;
+    border-bottom: 1px solid #00ff00;
+    padding-bottom: 0.5rem;
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.label {
+    color: #00aa00;
+}
+
+.value {
+    font-weight: bold;
+}
+
+.value.warning {
+    color: #ffcc00;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+
+button {
+    background: #003300;
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    padding: 1rem 2rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    cursor: pointer;
+    width: 80%;
+    transition: all 0.2s;
+}
+
+button:disabled {
+    color: #004400;
+    border-color: #004400;
+    cursor: not-allowed;
+}
+
+button:not(:disabled):hover {
+    background: #00ff00;
+    color: #000;
+}
+
+.active-glow {
+    box-shadow: 0 0 15px #00ff00;
+    background: #006600;
+}
+
+.hint {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: #00aa00;
+    text-align: center;
+    font-style: italic;
+}
